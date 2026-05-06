@@ -29,8 +29,12 @@ SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'your-default-secret-key')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = []
-
+# Include your live Render URL, plus local addresses so it still works on your computer
+ALLOWED_HOSTS = [
+    'recipe-asset-manager.onrender.com',
+    'localhost',
+    '127.0.0.1',
+]
 
 # Application definition
 
