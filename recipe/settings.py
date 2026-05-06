@@ -76,12 +76,15 @@ if USE_CLOUD_STORAGE:
 else:
     DEFAULT_STORAGE_BACKEND = 'django.core.files.storage.FileSystemStorage' 
 
+# --- LEGACY FIX FOR CLOUDINARY PACKAGE BUG ---
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+# Keep your existing STORAGES dictionary exactly as it is:
 STORAGES = {
     "default": {
         "BACKEND": DEFAULT_STORAGE_BACKEND,
     },
     "staticfiles": {
-        # WhiteNoise compresses static files for fast production loading
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
 }
